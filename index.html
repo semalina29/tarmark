@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карты судьбы специалиста в сфере рекламы</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--red:#c41e2a;--red-dark:#8b1520;--cream:#f8f3e8;--gold:#c9a84c;--parchment:#f5ecd7;--ink:#2c1810;--white:#fff}
+body{background:var(--white);color:var(--black);font-family:'Raleway',sans-serif;min-height:100vh;overflow-x:hidden}
+.hero{text-align:center;padding:60px 20px 30px}
+.hero::after{content:'';display:block;width:120px;height:2px;background:var(--red);margin:30px auto 0}
+.school-badge{display:inline-block;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:6px 20px;margin-bottom:24px;font-weight:600}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5.5vw,52px);font-weight:700;color:var(--black);line-height:1.15;margin-bottom:16px}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:16px;color:#555;max-width:560px;margin:0 auto;line-height:1.6;font-weight:300}
+.mystical-symbols{display:flex;justify-content:center;gap:40px;margin:30px 0;opacity:.15}
+.mystical-symbols svg{width:28px;height:28px}
+.input-section{max-width:620px;margin:0 auto;padding:0 20px 50px;text-align:center}
+.input-section label{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--black);margin-bottom:20px;font-weight:600}
+.input-wrap textarea{width:100%;min-height:100px;padding:18px 22px;border:1.5px solid #ddd;border-radius:4px;font-family:'Raleway',sans-serif;font-size:15px;color:var(--black);background:var(--white);resize:vertical;transition:border-color .3s;line-height:1.6}
+.input-wrap textarea:focus{outline:none;border-color:var(--red)}
+.input-wrap textarea::placeholder{color:#aaa;font-style:italic}
+.btn-reveal{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:16px 44px;background:var(--black);color:var(--white);border:none;font-family:'Raleway',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .4s}
+.btn-reveal:hover{background:var(--red);transform:translateY(-1px)}
+.btn-reveal:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.example-chip{font-size:12px;padding:6px 14px;border:1px solid #ddd;border-radius:20px;cursor:pointer;color:#666;background:none;font-family:'Raleway',sans-serif;transition:all .3s}
+.example-chip:hover{border-color:var(--red);color:var(--red)}
+.card-area{max-width:750px;margin:0 auto;padding:0 20px 60px;display:none}
+.card-area.visible{display:block}
+.loading-state{text-align:center;padding:60px 20px}
+.spinner{width:40px;height:40px;border:2px solid #eee;border-top-color:var(--red);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:'Cormorant Garamond',serif;font-size:18px;color:#666;font-style:italic}
+
+.card-container{max-width:340px;margin:0 auto 36px}
+@media(max-width:400px){.card-container{max-width:300px}}
+.tarot-card-wrap{perspective:1200px}
+.tarot-card{position:relative;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.23,1,.32,1)}
+.tarot-card.flipped .card-back-face{transform:rotateY(180deg)}
+.tarot-card.flipped .card-front-face{transform:rotateY(0deg)}
+.card-back-face,.card-front-face{backface-visibility:hidden;border-radius:10px;overflow:hidden;transition:transform 1.4s cubic-bezier(.23,1,.32,1)}
+.card-back-face{border:3px solid var(--gold);background:var(--black);border-radius:10px}
+.card-back-face svg{width:100%;display:block}
+.card-front-face{transform:rotateY(-180deg);position:absolute;top:0;left:0;right:0;border:3px solid var(--gold);border-radius:10px;background:var(--parchment)}
+.tarot-card.flipped .card-front-face{position:relative}
+.tarot-card:not(.flipped) .card-front-face{position:absolute;pointer-events:none}
+.cf-top{text-align:center;padding:10px 14px 4px;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.cf-illust{margin:0 14px;border:2px solid var(--gold);background:var(--cream);overflow:hidden;aspect-ratio:1/1}
+.cf-illust svg{width:100%;height:100%;display:block}
+.cf-title{text-align:center;padding:6px 14px 4px;font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;letter-spacing:2px;color:var(--ink)}
+.cf-divider{margin:0 20px;height:1px;background:rgba(201,168,76,.3)}
+.cf-body{padding:12px 18px 8px;font-family:'Cormorant Garamond',serif;font-size:15px;line-height:1.65;color:var(--ink)}
+.cf-body strong{color:var(--red-dark);font-weight:700}
+.cf-whisper{text-align:center;padding:8px 16px 12px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:var(--gold);border-top:1px solid rgba(201,168,76,.25)}
+
+.reading-text{text-align:center;max-width:600px;margin:0 auto 40px}
+.reading-text h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--black);margin-bottom:14px;font-weight:600}
+.reading-text .reading-body{font-size:15px;line-height:1.75;color:#333;font-weight:300;text-align:left}
+.reading-text .reading-body p{margin-bottom:10px}
+.reading-text .reading-body strong{color:var(--red-dark);font-weight:600}
+
+.divider{display:flex;align-items:center;gap:16px;margin:30px auto;max-width:560px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#ddd}
+.divider span{font-size:16px;color:var(--red);opacity:.5}
+.cta-block{background:var(--black);border-radius:8px;padding:36px 30px;text-align:center;max-width:560px;margin:0 auto;position:relative;overflow:hidden}
+.cta-block::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red)}
+.cta-block h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:12px;font-weight:600}
+.cta-block p{font-size:14px;color:#999;line-height:1.6;margin-bottom:20px}
+.cta-block .urgency{color:var(--red);font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;display:block}
+.btn-cta{display:inline-block;padding:14px 40px;background:var(--red);color:var(--white);font-family:'Raleway',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:all .3s;border:none;cursor:pointer;text-decoration:none}
+.btn-cta:hover{background:var(--red-dark);transform:translateY(-1px);color:var(--white)}
+
+.btn-again{display:inline-block;margin-top:30px;font-size:13px;color:#888;cursor:pointer;text-decoration:underline;text-underline-offset:4px;background:none;border:none;font-family:'Raleway',sans-serif;transition:color .3s}
+.btn-again:hover{color:var(--red)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp .8s ease forwards}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="school-badge">Школа Александры Самородовой</div>
+  <h1>Карты <span>судьбы</span> специалиста<br>в сфере рекламы</h1>
+  <p>Расклад Таро покажет, что стоит между вами и доходом, о котором вы мечтаете. Задайте вопрос — карта откроет путь.</p>
+</div>
+<div class="mystical-symbols">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#c41e2a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2 L14.5 9 L22 9 L16 14 L18.5 21 L12 17 L5.5 21 L8 14 L2 9 L9.5 9 Z"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#c41e2a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="22"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#c41e2a" stroke-width="1.5"><path d="M12 3 L20 21 L4 21 Z"/><path d="M12 21 L20 3 L4 3 Z"/></svg>
+</div>
+
+<div class="input-section">
+  <label>Опишите вашу ситуацию или задайте вопрос</label>
+  <div class="input-wrap">
+    <textarea id="userQuery" placeholder="Например: «Закупаю рекламу, но клиенты не возвращаются после первого месяца...» или «Блогеры не хотят переходить в другие соцсети, что мне делать?»"></textarea>
+  </div>
+  <div class="examples">
+    <button class="example-chip" onclick="setExample(this)">Закупаю рекламу, но клиенты не продлевают работу</button>
+    <button class="example-chip" onclick="setExample(this)">Блогеры не переходят в новые соцсети, продажи падают</button>
+    <button class="example-chip" onclick="setExample(this)">У клиента маленький бюджет — как дать результат?</button>
+    <button class="example-chip" onclick="setExample(this)">Работаю только с Instagram, боюсь других площадок</button>
+    <button class="example-chip" onclick="setExample(this)">Как выйти на стабильный доход 200К+ в рекламе?</button>
+    <button class="example-chip" onclick="setExample(this)">Хочу работать с региональным бизнесом — как зайти?</button>
+    <button class="example-chip" onclick="setExample(this)">Рекламодатели говорят, реклама у блогеров не работает</button>
+  </div>
+  <button class="btn-reveal" id="revealBtn" onclick="revealCard()">Раскрыть карту ✦</button>
+</div>
+
+<div class="card-area" id="cardArea">
+  <div class="loading-state" id="loadingState">
+    <div class="spinner"></div>
+    <div class="loading-text">Карты раскладываются...</div>
+  </div>
+  <div id="resultArea" style="display:none;">
+    <div class="card-container">
+      <div class="tarot-card-wrap">
+        <div class="tarot-card" id="tarotCard">
+          <div class="card-back-face">
+            <svg viewBox="0 0 340 520" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="520" fill="#0a0a0a"/><rect x="8" y="8" width="324" height="504" rx="6" fill="none" stroke="#c9a84c" stroke-width="1.5"/><rect x="16" y="16" width="308" height="488" rx="4" fill="none" stroke="#c9a84c" stroke-width=".5" opacity=".6"/><pattern id="dg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 0L40 20L20 40L0 20Z" fill="none" stroke="#c9a84c" stroke-width=".4" opacity=".35"/></pattern><rect x="24" y="24" width="292" height="472" fill="url(#dg)" rx="2"/><g transform="translate(170,260)"><circle r="55" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle r="40" fill="none" stroke="#c9a84c" stroke-width=".7" opacity=".4"/><polygon points="0,-45 7,-14 36,-27 16,-4 45,9 14,12 20,45 0,22 -20,45 -14,12 -45,9 -16,-4 -36,-27 -7,-14" fill="none" stroke="#c9a84c" stroke-width="1.2"/><text y="5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="16" fill="#c9a84c" font-weight="700">AC</text></g><g opacity=".5"><path d="M30,30 Q50,30 50,50" fill="none" stroke="#c9a84c"/><path d="M30,30 Q30,50 50,50" fill="none" stroke="#c9a84c"/><circle cx="30" cy="30" r="3" fill="#c9a84c"/><path d="M310,30 Q290,30 290,50" fill="none" stroke="#c9a84c"/><circle cx="310" cy="30" r="3" fill="#c9a84c"/><path d="M30,490 Q50,490 50,470" fill="none" stroke="#c9a84c"/><circle cx="30" cy="490" r="3" fill="#c9a84c"/><path d="M310,490 Q290,490 290,470" fill="none" stroke="#c9a84c"/><circle cx="310" cy="490" r="3" fill="#c9a84c"/></g></svg>
+          </div>
+          <div class="card-front-face">
+            <div class="cf-top" id="cardNumeral">— АРКАН I —</div>
+            <div class="cf-illust" id="cardIllustration"></div>
+            <div class="cf-title" id="cardTitle">БАШНЯ ПЕРЕМЕН</div>
+            <div class="cf-divider"></div>
+            <div class="cf-body" id="cardBody">Текст карты...</div>
+            <div class="cf-whisper" id="cardWhisper">«шёпот»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reading-text fade-in">
+      <h4 id="readingTitle">Толкование расклада</h4>
+      <div class="reading-body" id="readingBody">Текст...</div>
+    </div>
+
+    <div class="divider"><span>✦</span></div>
+    <div class="cta-block fade-in">
+      <h4>Карта открыла путь — теперь пройди его</h4>
+      <p>17 поток Школы Александры Самородовой стартует совсем скоро. Те, кто действуют сейчас — забирают выгодную стоимость.</p>
+      <span class="urgency">✦ Количество мест ограничено ✦</span>
+      <a class="btn-cta" href="https://t.me/alina_sevalkina" target="_top" rel="noopener">Связаться с помощником →</a>
+      <br>
+      <button class="btn-again" onclick="resetCard()">Разложить карты ещё раз</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function setExample(el){document.getElementById('userQuery').value=el.textContent}
+function svg(p,bg){return'<svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="280" fill="'+(bg||'#e8dcc8')+'"/>'+p+'</svg>'}
+
+const I={
+tower:svg('<rect x="0" y="200" width="280" height="80" fill="#8b7355"/><rect x="100" y="60" width="80" height="180" fill="#5c4033" stroke="#3a2a1a" stroke-width="2"/><rect x="96" y="56" width="88" height="10" fill="#3a2a1a"/><polygon points="140,20 96,56 184,56" fill="#3a2a1a"/><rect x="120" y="100" width="12" height="18" fill="#e8d48b" opacity=".8"/><rect x="148" y="100" width="12" height="18" fill="#e8d48b" opacity=".8"/><rect x="120" y="140" width="12" height="18" fill="#e8d48b" opacity=".8"/><rect x="148" y="140" width="12" height="18" fill="#e8d48b" opacity=".8"/><path d="M200,30 L155,80 L175,80 L140,140" fill="none" stroke="#c41e2a" stroke-width="4" stroke-linecap="round"/><ellipse cx="130" cy="50" rx="8" ry="14" fill="#c41e2a" opacity=".7"/><ellipse cx="152" cy="48" rx="6" ry="12" fill="#c9a84c" opacity=".6"/><circle cx="40" cy="30" r="2" fill="#c9a84c"/><circle cx="240" cy="50" r="2" fill="#c9a84c"/>'),
+mirror:svg('<rect x="0" y="220" width="280" height="60" fill="#8b7355"/><ellipse cx="140" cy="130" rx="70" ry="90" fill="none" stroke="#c9a84c" stroke-width="4"/><ellipse cx="140" cy="130" rx="62" ry="82" fill="#bcc6d0" opacity=".4"/><path d="M110,90 Q120,130 105,170" fill="none" stroke="#fff" stroke-width="1.5" opacity=".4"/><circle cx="140" cy="110" r="14" fill="#3a2a1a" opacity=".5"/><path d="M122,128 Q140,120 158,128 L162,175 L118,175Z" fill="#3a2a1a" opacity=".5"/><text x="140" y="155" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="36" fill="#c41e2a" opacity=".6" font-weight="700">?</text>'),
+key:svg('<rect x="0" y="230" width="280" height="50" fill="#8b7355"/><g transform="translate(140,120) rotate(-30)"><circle r="36" fill="none" stroke="#c9a84c" stroke-width="4"/><circle r="28" fill="none" stroke="#c9a84c" stroke-width="1.5"/><circle r="12" fill="#c41e2a" opacity=".3" stroke="#c41e2a" stroke-width="1"/><line x1="36" y1="0" x2="120" y2="0" stroke="#c9a84c" stroke-width="4"/><line x1="95" y1="0" x2="95" y2="18" stroke="#c9a84c" stroke-width="3"/><line x1="108" y1="0" x2="108" y2="14" stroke="#c9a84c" stroke-width="3"/><line x1="120" y1="0" x2="120" y2="20" stroke="#c9a84c" stroke-width="3"/></g><circle cx="50" cy="40" r="3" fill="#c9a84c"/><circle cx="230" cy="60" r="2" fill="#c9a84c"/>'),
+wheel:svg('<circle cx="140" cy="140" r="100" fill="none" stroke="#c9a84c" stroke-width="3"/><circle cx="140" cy="140" r="80" fill="none" stroke="#c9a84c" stroke-width="1.5"/><circle cx="140" cy="140" r="30" fill="#c41e2a" opacity=".15" stroke="#c41e2a" stroke-width="2"/><g stroke="#c9a84c" stroke-width="1.5"><line x1="140" y1="40" x2="140" y2="240"/><line x1="40" y1="140" x2="240" y2="140"/><line x1="69" y1="69" x2="211" y2="211"/><line x1="211" y1="69" x2="69" y2="211"/></g><text x="140" y="145" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" fill="#c41e2a" font-weight="700">ROI</text>'),
+fire:svg('<rect x="0" y="220" width="280" height="60" fill="#5c4033"/><path d="M140,30 Q170,80 180,120 Q190,160 170,190 Q160,210 140,220 Q120,210 110,190 Q90,160 100,120 Q110,80 140,30Z" fill="#c41e2a" opacity=".8"/><path d="M140,60 Q158,95 165,130 Q170,155 155,180 Q148,192 140,198 Q132,192 125,180 Q110,155 115,130 Q122,95 140,60Z" fill="#c9a84c" opacity=".7"/><path d="M140,90 Q150,115 152,140 Q154,158 145,172 Q142,176 140,178 Q138,176 135,172 Q126,158 128,140 Q130,115 140,90Z" fill="#e8d48b" opacity=".8"/><ellipse cx="140" cy="135" rx="18" ry="10" fill="none" stroke="#3a2a1a" stroke-width="1.5"/><circle cx="140" cy="135" r="6" fill="#3a2a1a"/>'),
+bridge:svg('<rect x="0" y="180" width="280" height="100" fill="#6b8e7b"/><rect x="0" y="210" width="280" height="70" fill="#5a7d6a"/><path d="M30,210 Q80,140 140,130 Q200,140 250,210" fill="none" stroke="#c9a84c" stroke-width="4"/><line x1="30" y1="210" x2="250" y2="210" stroke="#c9a84c" stroke-width="2"/><rect x="25" y="210" width="14" height="40" fill="#8b7355" stroke="#c9a84c" stroke-width="1"/><rect x="241" y="210" width="14" height="40" fill="#8b7355" stroke="#c9a84c" stroke-width="1"/><circle cx="140" cy="110" r="9" fill="#3a2a1a"/><path d="M132,119 L148,119 L150,155 L130,155Z" fill="#3a2a1a"/><circle cx="60" cy="40" r="3" fill="#c9a84c"/><circle cx="220" cy="30" r="2.5" fill="#c9a84c"/><circle cx="140" cy="25" r="4" fill="#c9a84c"/>'),
+diamond:svg('<polygon points="0,220 70,100 140,220" fill="#8b7355" opacity=".3"/><polygon points="140,220 200,80 280,220" fill="#8b7355" opacity=".25"/><rect x="0" y="220" width="280" height="60" fill="#8b7355"/><polygon points="140,50 200,120 180,190 100,190 80,120" fill="#c41e2a" opacity=".15" stroke="#c41e2a" stroke-width="2"/><line x1="140" y1="50" x2="140" y2="190" stroke="#c41e2a" stroke-width="1" opacity=".5"/><line x1="140" y1="50" x2="80" y2="120" stroke="#c41e2a" stroke-width="1" opacity=".5"/><line x1="140" y1="50" x2="200" y2="120" stroke="#c41e2a" stroke-width="1" opacity=".5"/><circle cx="55" cy="200" r="14" fill="#c9a84c" opacity=".3" stroke="#c9a84c" stroke-width="1.5"/><text x="55" y="205" text-anchor="middle" font-size="12" fill="#c9a84c" font-family="Cormorant Garamond,serif">$</text><circle cx="225" cy="200" r="14" fill="#c9a84c" opacity=".3" stroke="#c9a84c" stroke-width="1.5"/><text x="225" y="205" text-anchor="middle" font-size="12" fill="#c9a84c" font-family="Cormorant Garamond,serif">$</text>'),
+chess:svg('<rect x="0" y="200" width="280" height="80" fill="#5c4033"/><g opacity=".2"><rect x="60" y="200" width="20" height="20" fill="#3a2a1a"/><rect x="100" y="200" width="20" height="20" fill="#3a2a1a"/><rect x="140" y="200" width="20" height="20" fill="#3a2a1a"/><rect x="180" y="200" width="20" height="20" fill="#3a2a1a"/></g><g transform="translate(140,130)"><rect x="-25" y="50" width="50" height="10" rx="3" fill="#c9a84c" stroke="#3a2a1a" stroke-width="1"/><rect x="-20" y="20" width="40" height="30" rx="2" fill="#c9a84c" stroke="#3a2a1a" stroke-width="1"/><path d="M-15,20 Q0,-10 15,20" fill="#c9a84c" stroke="#3a2a1a" stroke-width="1"/><line x1="0" y1="-20" x2="0" y2="-5" stroke="#3a2a1a" stroke-width="2.5"/><line x1="-8" y1="-12" x2="8" y2="-12" stroke="#3a2a1a" stroke-width="2.5"/></g><path d="M50,180 L100,140 L160,160 L230,100" fill="none" stroke="#c41e2a" stroke-width="2" stroke-dasharray="4,4" opacity=".6"/>'),
+crossroads:svg('<rect x="0" y="200" width="280" height="80" fill="#8b7355"/><path d="M140,280 L140,160 L60,40" fill="none" stroke="#c9a84c" stroke-width="6" opacity=".3"/><path d="M140,280 L140,160 L220,40" fill="none" stroke="#c41e2a" stroke-width="6" opacity=".3"/><line x1="140" y1="80" x2="140" y2="200" stroke="#5c4033" stroke-width="5"/><polygon points="90,90 140,80 140,100 90,110" fill="#5c4033" stroke="#3a2a1a" stroke-width="1"/><polygon points="190,70 140,60 140,80 190,90" fill="#c41e2a" stroke="#8b1520" stroke-width="1"/><circle cx="140" cy="170" r="10" fill="#3a2a1a"/><path d="M130,180 L150,180 L153,215 L127,215Z" fill="#3a2a1a"/><circle cx="50" cy="30" r="18" fill="#c9a84c" opacity=".2"/><circle cx="56" cy="26" r="16" fill="#e8dcc8"/>'),
+eye:svg('<g transform="translate(140,120)"><ellipse rx="90" ry="55" fill="none" stroke="#c9a84c" stroke-width="2.5"/><ellipse rx="80" ry="48" fill="#c9a84c" opacity=".08"/><circle r="30" fill="#c41e2a" opacity=".2" stroke="#c41e2a" stroke-width="2"/><circle r="14" fill="#3a2a1a"/><circle cx="4" cy="-4" r="5" fill="#e8dcc8" opacity=".6"/></g><g stroke="#c9a84c" stroke-width="1" opacity=".3"><line x1="140" y1="60" x2="140" y2="20"/><line x1="80" y1="75" x2="50" y2="35"/><line x1="200" y1="75" x2="230" y2="35"/></g><polygon points="140,40 50,210 230,210" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".4"/><g opacity=".4" fill="#3a2a1a"><circle cx="90" cy="230" r="5"/><rect x="87" y="235" width="6" height="15"/><circle cx="140" cy="230" r="5"/><rect x="137" y="235" width="6" height="15"/><circle cx="190" cy="230" r="5"/><rect x="187" y="235" width="6" height="15"/></g>'),
+alchemy:svg('<path d="M120,60 L120,120 L70,200 Q60,220 80,230 L200,230 Q220,220 210,200 L160,120 L160,60Z" fill="#c41e2a" opacity=".1" stroke="#c9a84c" stroke-width="2"/><rect x="115" y="45" width="50" height="18" rx="3" fill="none" stroke="#c9a84c" stroke-width="1.5"/><path d="M80,200 Q100,185 120,195 Q140,205 160,190 Q180,175 200,200 L210,200 Q220,220 200,230 L80,230 Q60,220 70,200Z" fill="#c41e2a" opacity=".25"/><circle cx="110" cy="180" r="5" fill="none" stroke="#c9a84c"/><circle cx="150" cy="170" r="4" fill="none" stroke="#c9a84c"/><polygon points="140,20 143,30 153,30 145,36 148,46 140,40 132,46 135,36 127,30 137,30" fill="#c9a84c" opacity=".6"/>'),
+crown:svg('<g transform="translate(140,110)"><path d="M-70,30 L-70,-10 L-40,-40 L-10,0 L0,-50 L10,0 L40,-40 L70,-10 L70,30Z" fill="#c9a84c" stroke="#3a2a1a" stroke-width="2"/><rect x="-70" y="30" width="140" height="16" fill="#c9a84c" stroke="#3a2a1a" stroke-width="2"/><rect x="-72" y="46" width="144" height="10" rx="2" fill="#c41e2a" opacity=".6" stroke="#3a2a1a" stroke-width="1"/><circle cx="-40" cy="-30" r="6" fill="#c41e2a" stroke="#8b1520" stroke-width="1"/><circle cx="0" cy="-40" r="8" fill="#c41e2a" stroke="#8b1520" stroke-width="1.5"/><circle cx="40" cy="-30" r="6" fill="#c41e2a" stroke="#8b1520" stroke-width="1"/></g><g stroke="#c9a84c" stroke-width="1" opacity=".3"><line x1="140" y1="60" x2="140" y2="20"/><line x1="120" y1="65" x2="100" y2="25"/><line x1="160" y1="65" x2="180" y2="25"/></g><circle cx="140" cy="200" r="12" fill="#3a2a1a" opacity=".4"/><path d="M125,212 L155,212 L160,260 L120,260Z" fill="#3a2a1a" opacity=".4"/>')
+};
+
+const D=[
+{n:"I",t:"БАШНЯ ПЕРЕМЕН",i:"tower",w:"Рынок рекламы перевернулся — старые механики одного касания больше не работают"},
+{n:"II",t:"СЛЕПОЕ ЗЕРКАЛО",i:"mirror",w:"Ты закупаешь рекламу, но не видишь, что клиенту нужна стратегия, а не просто размещение"},
+{n:"III",t:"КЛЮЧ МАСТЕРА",i:"key",w:"Комплексный маркетолог в сфере рекламы — вот кого ищет рынок в 2026 году"},
+{n:"IV",t:"КОЛЕСО ДОХОДА",i:"wheel",w:"Закупка рекламы без расчёта окупаемости — колесо, которое крутится вхолостую"},
+{n:"V",t:"ПРОБУЖДЕНИЕ",i:"fire",w:"Пока ты ждёшь клиентов в чатах — рынок забирают те, кто работает по-новому"},
+{n:"VI",t:"МОСТ К КЛИЕНТУ",i:"bridge",w:"Между тобой и клиентом за 200К — умение строить стратегию и считать цифры"},
+{n:"VII",t:"ЗОЛОТАЯ ЖИЛА",i:"diamond",w:"В каждом регионе — тысячи бизнесов, которые теряют деньги без специалиста"},
+{n:"VIII",t:"МАСТЕР СТРАТЕГИЙ",i:"chess",w:"Побеждает тот, кто строит воронки и стратегию, а не просто закупает рекламу"},
+{n:"IX",t:"ПЕРЕКРЁСТОК",i:"crossroads",w:"Одна дорога — закупщик в одной соцсети. Другая — маркетолог в 7 площадках"},
+{n:"X",t:"НЕВИДИМЫЙ КЛИЕНТ",i:"eye",w:"80% бизнесов теряют трафик из-за ошибок — и готовы платить тому, кто их исправит"},
+{n:"XI",t:"АЛХИМИЯ РЕКЛАМЫ",i:"alchemy",w:"Реклама без маркетинговой стратегии — слив бюджета. Со стратегией — окупаемость"},
+{n:"XII",t:"КОРОНА ИНФЛЮЕНСЕРА",i:"crown",w:"Из блогера можно вырастить инфлюенсера с рекламодателями в очереди"}
+];
+
+async function revealCard(){
+  var q=document.getElementById('userQuery').value.trim();
+  if(!q){document.getElementById('userQuery').style.borderColor='#c41e2a';setTimeout(function(){document.getElementById('userQuery').style.borderColor='#ddd'},2000);return}
+  var btn=document.getElementById('revealBtn');btn.disabled=true;btn.textContent='Карты раскладываются...';
+  var ca=document.getElementById('cardArea'),ls=document.getElementById('loadingState'),ra=document.getElementById('resultArea');
+  ca.classList.add('visible');ls.style.display='block';ra.style.display='none';
+  ca.scrollIntoView({behavior:'smooth',block:'start'});
+  var c=D[Math.floor(Math.random()*D.length)];
+
+  var sp=`Ты — мистический оракул школы Александры Самородовой. Ты проводишь расклад карт Таро для опытных специалистов рынка рекламы: менеджеров по закупке рекламы, менеджеров по продаже рекламы, маркетологов. Твоя задача — дать человеку ответ, который сочетает мистический флёр карт Таро с КОНКРЕТНЫМ МАРШРУТОМ ДЕЙСТВИЙ, основанным на реальных знаниях о рекламе.
+
+═══ ТЕРМИНОЛОГИЯ (СТРОГО) ═══
+ЗАПРЕЩЕНО использовать: "таргет", "таргетолог", "SMM", "SMM-специалист", "SEO", "SEO-оптимизация", "контент-менеджер".
+НАША ПРОФЕССИЯ: маркетолог в сфере закупки рекламы, менеджер по закупке рекламы, специалист по продаже рекламы, комплексный специалист по рекламе и продвижению.
+ПЛОЩАДКИ: Instagram, Telegram, TikTok, YouTube, ВК, Дзен + наружная реклама, ТВ, журналы.
+
+═══ ЧТО КОНКРЕТНО УМЕЕТ КОМПЛЕКСНЫЙ СПЕЦИАЛИСТ (это маршрут для человека) ═══
+• Закупает рекламу у блогеров на 7 площадках — подбирает блогеров под ЦА, проверяет аккаунты на качество, договаривается о размещении
+• Строит маркетинговые стратегии для клиента — не просто «закупил рекламу», а выстраивает весь путь от первого касания до продажи
+• Глубоко анализирует ЦА — разбивает на сегменты, выявляет потребности, понимает что им «нужно», «важно», «хотят», управляет через смыслы и контент
+• Выстраивает воронки — в рекламах, контенте и блоге клиента, чтобы каждый сегмент ЦА находил нужное и доходил до покупки
+• Пишет рекламные подачи (РП) нового формата — под новые реалии, не шаблонные
+• Придумывает сценарии Reels — как для рекламных роликов, так и для контента клиента
+• Закупает рекламу локально по городам/регионам — наружная реклама, ТВ, журналы для медийности и узнаваемости
+• Рассчитывает юнит-экономику и окупаемость проекта — показывает клиенту цифры, стратегию, конечный результат
+• Выстраивает ценообразование и тестовый период реклам с аналитикой
+• Работает с коммерцией — товары, услуги, маркетплейсы, офлайн-бизнес
+• Работает с блогерами и экспертами — выстраивает позиционирование, стиль в каждой соцсети, переводит в новые площадки
+• Ведёт пошаговую работу с клиентом от нуля — от первого контакта до результата
+• Строит свою команду и агентство — делегирует процессы
+
+═══ КЛЮЧЕВЫЕ БОЛИ РЫНКА (это то, что чувствует человек) ═══
+• Специалисты по продаже рекламы: блогеры теряют спрос от рекламодателей, не развивают новые соцсети, а специалисты не знают как им помочь. Тупо дублируют контент из Инсты в ВК/ТикТок — и он не работает.
+• Специалисты по закупке рекламы: дорогое ценообразование, работают механикой 1 касания (это уже год не работает), клиенты не продолжают в долгосрок, не умеют считать окупаемость, говорят клиенту «мы не несём ответственности за продажи» — и теряют его.
+• Все: сидят в чатах фрилансеров и ждут клиентов, вместо того чтобы выйти на рынок самим. 140+ тысяч бизнесов в одной только Самарской области, 51+ тысяч в Казани — океан клиентов, которые НЕ ИЩУТ специалистов в чатах.
+• 80% бизнесов делают одни и те же ошибки: полагаются на сарафанку, не ведут соцсети, теряют 30-60% трафика. При этом не готовы платить тем, кто работает по-старому, но ГОТОВЫ платить за комплексный результат.
+• Из блогера можно вырастить инфлюенсера: позиционирование, стиль, контент-стратегия под каждую площадку. Амбассадорство, коллабы, ТВ-проекты.
+
+═══ ШКОЛА АС (17 ПОТОК) ═══
+28 модулей за 3 месяца. Диплом о профессиональной переподготовке «Маркетолог в сфере закупки рекламы» (вносится в реестр Госуслуг). Обратная связь 24/7 от Александры лично. Рабочая тетрадь для ведения клиента. 2 индивидуальных созвона. Чат с вакансиями — самый крупный на рынке. После обучения — чат выпускников со всех потоков.
+
+═══ ВЫПАВШАЯ КАРТА ═══
+"${c.t}" (Аркан ${c.n})
+
+═══ ЗАДАЧА ═══
+Ответь строго JSON без markdown:
+{
+  "card_text": "3 предложения в мистическом стиле Таро. Первое предложение — яркая метафора карты в контексте рекламы. Второе — диагноз боли человека через призму карты. Третье — куда вести путь (намёк на решение). Используй образы: карта шепчет, звёзды указывают, путь открывается, тени рассеиваются и т.п.",
+  "reading_title": "Мистическая фраза-заголовок толкования — яркая, ёмкая, с флёром Таро",
+  "reading_body": "8-10 предложений. Это ГЛАВНЫЙ текст — самый ценный. Начни с обращения через карту (Карта говорит / Аркан открывает / Звёзды указывают). Затем точно опиши проблему человека — покажи что ты понимаешь его боль. Потом дай КОНКРЕТНЫЙ МАРШРУТ: что именно ему делать шаг за шагом (какие инструменты освоить, как изменить подход к закупке рекламы, как работать с клиентами по-новому, какие площадки подключить, как строить стратегию). Используй конкретику из знаний школы — модули, инструменты, подходы. В конце МЯГКО подведи к школе АС — что именно 28 модулей и 17 поток дадут то, чего не хватает, и что это превратит его из просто закупщика/продажника в комплексного маркетолога, за которого клиенты будут конкурировать."
+}`;
+
+  var p;
+  try{
+    var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1200,messages:[{role:"user",content:'Мой запрос: "'+q+'"'}],system:sp})});
+    var d=await r.json();p=JSON.parse(d.content.map(function(x){return x.text||""}).join("").replace(/```json|```/g,"").trim());
+  }catch(e){console.error(e);p=fb(q)}
+
+  document.getElementById('cardNumeral').textContent='— АРКАН '+c.n+' —';
+  document.getElementById('cardTitle').textContent=c.t;
+  document.getElementById('cardIllustration').innerHTML=I[c.i];
+  document.getElementById('cardWhisper').textContent='«'+c.w+'»';
+  var ct=p.card_text||'';
+  var sentences=ct.split('. ');
+  document.getElementById('cardBody').innerHTML='<strong>'+sentences[0]+'.</strong> '+sentences.slice(1).join('. ');
+  document.getElementById('readingTitle').textContent=p.reading_title||'';
+  var rb=p.reading_body||'';
+  document.getElementById('readingBody').innerHTML=rb.split('. ').reduce(function(a,s,i,arr){
+    if(i%3===0 && i>0) a+='</p><p>';
+    a+=s;
+    if(i<arr.length-1) a+='. ';
+    return a;
+  },'<p>')+'</p>';
+
+  ls.style.display='none';ra.style.display='block';
+  var tc=document.getElementById('tarotCard');tc.classList.remove('flipped');setTimeout(function(){tc.classList.add('flipped')},600);
+  btn.disabled=false;btn.innerHTML='Раскрыть карту ✦';
+}
+
+function fb(q){
+  var l=(q||'').toLowerCase();
+  if(l.includes('клиент')&&(l.includes('нет')||l.includes('найти')||l.includes('не продл')))
+    return{card_text:"Башня одиночества рушится — ты ищешь клиентов в чатах фрилансеров, но они там давно не живут. Карта видит: 140 тысяч предприятий в одном регионе ждут того, кто придёт с цифрами и стратегией. Путь к ним лежит через комплексный подход — не через ожидание.",reading_title:"Разрушение иллюзии пустого рынка",reading_body:"Карта говорит: ваш клиент не продлевает работу не потому что на рынке нет денег — а потому что вы предлагаете ему то, что он может купить у любого: просто закупку рекламы. В 2026 году клиент хочет видеть цифры — юнит-экономику проекта, расчёт окупаемости, стратегию от первого касания до повторной продажи. Ваш маршрут: научитесь строить маркетинговую стратегию под бюджет клиента, выстраивать воронки в рекламах и контенте, рассчитывать окупаемость на цифрах. Выходите к региональному бизнесу лично — рестораны, студии, салоны теряют 30-60% трафика из-за ошибок, которые вы можете исправить. Покажите клиенту на примере: вот ваша проблема, вот моя стратегия на 2-3 месяца, вот что вы получите — и он будет готов платить 100-200-300 тысяч. В школе АС за 28 модулей вы получите весь этот арсенал: от закупки рекламы в 7 соцсетях до пошаговой работы с клиентом с нуля и построения своего агентства. 17 поток — это ваш шанс перестать ждать и начать забирать рынок."};
+  if(l.includes('блогер')||l.includes('продажник'))
+    return{card_text:"Корона лежит перед тем, кто видит в блогере не рекламную площадку, а бизнес-проект. Карта шепчет: блогеры не переходят в новые соцсети не от лени — они не умеют. Тот, кто научится их выращивать, станет незаменим.",reading_title:"Путь от продажника к создателю инфлюенсеров",reading_body:"Аркан открывает истину: продажники рекламы психуют и злятся на блогеров — «не переводят аудиторию», «не хотят развивать новые соцсети». Но блогеры тупо дублируют контент из Инсты в ВК и ТикТок — а каждая соцсеть требует своего стиля, своей подачи, своего позиционирования. Контент из Инсты в Telegram не работает. Ваш маршрут: перестаньте быть просто продажником дат. Станьте комплексным продвиженцем блогера — выстройте ему позиционирование, найдите стиль в каждой соцсети, создайте контент-стратегию под каждую площадку. Зайдите как маркетолог: из блогера можно взрастить бизнес — амбассадорство, коллабы, ТВ-проекты, свои продукты. Из обычной Маши можно сделать инфлюенсера, к которому выстроится очередь рекламодателей. Это золотая жила 2026-2028 года — огромные деньги для тех, кто займёт эту нишу первым. В школе АС 28 модулей — от закупки рекламы на всех площадках до продажи рекламы и построения агентства. 17 поток сделает из вас того специалиста, которого блогеры будут искать сами."};
+  if(l.includes('бюджет')||l.includes('дорого')||l.includes('денег'))
+    return{card_text:"Алхимик не ждёт золота — он превращает малое в великое. Карта видит заблуждение: вы думаете, что без больших бюджетов нельзя дать результат. Но 80% бизнесов теряют деньги на ошибках, которые вы можете исправить без единого рубля на рекламу.",reading_title:"Алхимия малых бюджетов — превращение расходов в доход",reading_body:"Карта говорит: рынок изменился так, что большие бюджеты — не единственный путь. 80% бизнесов совершают одни ошибки: полагаются на сарафанку, не ведут соцсети комплексно, теряют клиентов на моменте прайсов, связываются через 3-4 дня когда импульсивная покупка уже прошла. Ваш маршрут: научитесь видеть эти ошибки и исправлять их — это и есть ваша услуга. Сократите расходную часть клиента, а высвободившиеся деньги заберите как оплату за свои услуги. Клиент ничего не теряет — он просто перенаправляет бюджет на вас, а вы даёте ему результат. Выстройте воронки, подключите несколько каналов касаний, рассчитайте юнит-экономику — покажите клиенту на цифрах, что именно вы принесёте за 2-3 месяца. В школе АС за 28 модулей учат работать с любым бюджетом: от минимальных вложений с комплексной стратегией до крупных рекламных кампаний на 7 площадках. 17 поток — это инвестиция, которая окупается с первых клиентов."};
+  return{card_text:"Перекрёсток судьбы открыт — одна дорога ведёт к тому, как было, другая к тому, как может быть. 90% специалистов выбирают привычное и продолжают терять доход. Звёзды указывают: тот, кто шагнёт на новый путь прямо сейчас, заберёт то, что остальные не видят.",reading_title:"Время выбора — специалист старого или нового времени",reading_body:"Аркан открывает правду: рынок рекламы изменился, а вместе с ним изменились и клиенты. Они больше не готовы платить за закупку рекламы в одно касание — им нужна стратегия, цифры, понимание окупаемости. Специалист, который приходит и говорит «я закуплю рекламу у блогеров» — это уже не ценность. Ценность — прийти с маркетинговой стратегией, рассчитать юнит-экономику, выстроить воронку от первого касания до повторной продажи, работать с ЦА на глубине сегментов. Подключить не одну площадку, а 3-5: Instagram, Telegram, TikTok, YouTube, ВК, Дзен — создать систему касаний. Уметь работать с коммерцией, экспертами, блогерами. Выходить к региональному бизнесу с конкретным предложением и цифрами. Это и есть комплексный маркетолог в сфере закупки рекламы — и именно за это клиенты готовы отдавать 100-200-300 тысяч. В школе АС за 28 модулей и 3 месяца дают весь путь: от закупки рекламы до построения собственного агентства, с дипломом о профессиональной переподготовке. 17 поток стартует скоро — и это ваш шанс оказаться на правильной стороне перекрёстка."};
+}
+
+function resetCard(){
+  document.getElementById('tarotCard').classList.remove('flipped');
+  setTimeout(function(){document.getElementById('cardArea').classList.remove('visible');document.getElementById('resultArea').style.display='none';document.getElementById('userQuery').value='';document.querySelector('.input-section').scrollIntoView({behavior:'smooth'})},400);
+}
+</script>
+</body>
+</html>
